@@ -1,216 +1,133 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rafa-coelho/rmq-simulator/main/public/og-image.png" alt="RabbitMQ Simulator" width="600">
-</p>
+[🇧🇷 Português](./LEIAME.md) | [🇺🇸 English](./README.md)
 
-<h1 align="center">RabbitMQ Simulator</h1>
+# RMQ Simulator
 
-<p align="center">
-  <strong>An interactive visual simulator for learning RabbitMQ concepts</strong>
-</p>
+**A visual RabbitMQ simulator that runs entirely in your browser — drag, drop, publish, and watch your messages find their way (or fail spectacularly trying).**
 
-<p align="center">
-  <a href="#features">Features</a> •
-  <a href="#demo">Demo</a> •
-  <a href="#getting-started">Getting Started</a> •
-  <a href="#tech-stack">Tech Stack</a> •
-  <a href="#contributing">Contributing</a> •
-  <a href="#license">License</a>
-</p>
-
-<p align="center">
-  <a href="./LEIAME.md">🇧🇷 Leia em Português</a>
-</p>
-
----
+Live demo: **[rmq.racoelho.com.br](https://rmq.racoelho.com.br)**
 
 ## About
 
-RabbitMQ Simulator is a free, open-source educational tool that helps developers understand message queuing concepts through an interactive visual interface. Build message flows by dragging and dropping components, connect them with bindings, and watch messages flow through the system in real-time.
+RMQ Simulator is an educational playground for message-driven architectures. You build a topology on a canvas — producers, exchanges, queues, and consumers — wire them together with bindings, and publish messages that travel through the system as animated dots, routed in real time by the same rules a real RabbitMQ broker would apply.
 
-Whether you're new to message brokers or want to prototype a RabbitMQ architecture, this simulator provides a hands-on learning experience without the need to set up a real RabbitMQ server.
+There is no backend, no Docker, no broker to install. Everything runs client-side, which makes it useless for production (on purpose) and great for two things:
+
+- **Learning** how AMQP routing actually works — direct vs. fanout vs. topic vs. headers stops being an abstract table in the docs the moment you *see* a message skip a queue because the routing key didn't match.
+- **Sketching** a messaging topology before committing to it, then exporting it as JSON to share with your team.
 
 ## Features
 
-### Interactive Canvas
-- **Drag & Drop Interface**: Create producers, exchanges, queues, and consumers with intuitive drag-and-drop controls
-- **Visual Connections**: Draw bindings between components with routing keys and patterns
-- **Real-time Animation**: Watch messages flow through your architecture with smooth animations
-- **Pan & Zoom**: Navigate large architectures with mouse/trackpad controls
+### Faithful AMQP routing
+- **All four exchange types**: `direct` (exact routing key match), `fanout` (broadcast to every bound queue), `topic` (pattern matching with `*` for exactly one word and `#` for zero or more), and `headers` (all binding headers must match the message headers — `x-match: all` semantics).
+- **Unroutable messages**: publish with a key nobody is bound to and the message is flagged unroutable and counted as rejected — the same silent message drop that has humbled many a developer in production, except here you can see it.
+- **Ack modes per consumer**: auto-ack (the message leaves the queue immediately at delivery — risky, and labeled as such) or manual ack, where messages stay in the queue as *in-flight* until acknowledged.
+- **Prefetch and backpressure**: with manual ack, a consumer at its prefetch limit simply stops receiving. You can watch the queue back up — backpressure made visible.
 
-### Complete RabbitMQ Simulation
-- **All Exchange Types**: Direct, Fanout, Topic, and Headers exchanges with accurate routing behavior
-- **Message Properties**: Configure routing keys, headers, persistence, and TTL
-- **Consumer Settings**: Adjust prefetch count and acknowledgment modes
-- **Queue Features**: Durable queues, auto-delete, and message counters
+### An editor that respects your time
+- **Canvas UX**: drag-and-drop nodes, pan, wheel zoom, marquee (rubber-band) multi-selection, context menus.
+- **Undo/redo** with up to 50 history steps (`Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` or `Ctrl/Cmd+Y`).
+- **Keyboard shortcuts**: `1`–`4` add a producer/exchange/queue/consumer at the viewport center, `Ctrl/Cmd+A` selects all, `Ctrl/Cmd+D` duplicates, `Delete` removes, `Esc` clears the selection. A shortcuts panel lists everything in-app.
+- **Export/Import**: save any topology as versioned JSON and load it back later.
+- **Live stats**: counters for sent, routed, consumed, rejected, and currently queued messages.
 
-### Learning Resources
-- **Comprehensive Documentation**: In-depth guides covering all RabbitMQ concepts
-- **Built-in Examples**: Pre-configured scenarios demonstrating common patterns:
-  - Simple Queue
-  - Work Queues (competing consumers)
-  - Publish/Subscribe (fanout)
-  - Routing (direct exchange)
-  - Topics (pattern matching)
-- **Glossary**: Quick reference for messaging terminology
+### Learning built in
+- **5 ready-made examples** mirroring the official RabbitMQ tutorials: Simple Queue, Work Queues (competing consumers), Publish/Subscribe, Routing, and Topics.
+- **`/learn` page** with guided explanations of the core concepts.
+- **i18n**: English, Portuguese (pt-BR), and Spanish, with automatic browser language detection.
 
-### Multi-language Support
-- English
-- Português (Brazilian Portuguese)
-- Español (Spanish)
+## Architecture
 
-### Developer Experience
-- **Keyboard Shortcuts**: Speed up your workflow with hotkeys
-- **Export/Import**: Save and share your diagrams as JSON
-- **Responsive Design**: Works on desktop browsers (mobile shows documentation)
-- **Dark Theme**: Easy on the eyes for extended learning sessions
+React 19 + TypeScript on Vite 7. All simulation state lives in a single Zustand store; a `requestAnimationFrame` loop advances in-flight messages and triggers routing decisions the moment each one arrives at a node.
 
-## Demo
+```mermaid
+flowchart TD
+    subgraph Pages["Routing (react-router-dom)"]
+        Home["/ — HomePage (simulator)"]
+        Learn["/learn — LearnPage (concept guides)"]
+    end
 
-**Live Demo**: [https://rmq.racoelho.com.br](https://rmq.racoelho.com.br)
+    subgraph UI["UI layer"]
+        Toolbar["Toolbar / FloatingToolbar<br/>examples, export/import JSON"]
+        Canvas["SimulatorCanvas<br/>pan, zoom, marquee selection"]
+        NodesUI["Node components<br/>Producer, Exchange, Queue, Consumer"]
+        Panels["Panels<br/>Properties, Messages, Stats, Shortcuts"]
+    end
+
+    subgraph Engine["Simulation engine"]
+        Store["Zustand store — simulatorStore<br/>nodes, connections, messages,<br/>stats, undo/redo history"]
+        Router["useMessageRouter<br/>requestAnimationFrame loop"]
+    end
+
+    I18N["i18next<br/>en / pt / es"]
+
+    Home --> UI
+    UI -->|actions| Store
+    Store -->|state| UI
+    Router -->|"advances traveling messages,<br/>routes on arrival, drives consumption"| Store
+    UI -.-> I18N
+    Learn -.-> I18N
+```
+
+Key modules:
+
+| Path | Role |
+|---|---|
+| `src/store/simulatorStore.ts` | Single source of truth: nodes, connections, messages, stats, undo/redo history, export/import |
+| `src/hooks/useMessageRouter.ts` | The engine: animation loop, exchange routing logic (including the topic `*`/`#` matcher), consumption cycle |
+| `src/components/canvas/` | Canvas, connection lines, traveling-message animation, context menu |
+| `src/components/nodes/` | Visual node components with inline controls (e.g. the manual ACK button on consumers) |
+| `src/utils/examples.ts` | The 5 preset topologies |
+| `src/i18n/` | Locale resources (en/pt/es) |
+
+## How it works — the life of a message
+
+1. **Publish.** You hit send on a producer, choosing content, routing key, and optional headers. The store creates the message and spawns a *traveling message* along the producer's binding. A producer bound to nothing produces an instantly unroutable message.
+2. **Travel.** The `requestAnimationFrame` loop advances every traveling message's progress each frame; the canvas renders it moving along the connection line.
+3. **Route.** On arrival at an exchange, the routing logic evaluates every binding according to the exchange type. Zero matches: the message is flagged `unroutable`. N matches: N traveling messages fan out, one per matched queue.
+4. **Queue.** On arrival at a queue, the message is enqueued and the queue's counter updates.
+5. **Consume.** A periodic cycle offers queued messages to bound consumers. A consumer that is busy — or at its prefetch limit in manual-ack mode — is skipped, and messages pile up.
+6. **Acknowledge.** With auto-ack the message already left the queue at delivery. With manual ack it stays in-flight until acknowledged — there is an ACK button on the consumer node, and the simulator also auto-acknowledges shortly after processing to keep demos flowing. Every step feeds the stats panel.
 
 ## Getting Started
 
-### Prerequisites
+Requirements: [Node.js](https://nodejs.org) 20.19+ or 22.12+ (required by Vite 7) and npm.
 
-- Node.js 18+
-- npm or yarn
-
-### Installation
-
-1. Clone the repository:
 ```bash
 git clone https://github.com/rafa-coelho/rmq-simulator.git
 cd rmq-simulator
-```
-
-2. Install dependencies:
-```bash
 npm install
-```
-
-3. Start the development server:
-```bash
 npm run dev
 ```
 
-4. Open [http://localhost:5173](http://localhost:5173) in your browser.
+Open `http://localhost:5173` and start dragging.
 
-### Building for Production
+Other scripts:
 
 ```bash
-npm run build
+npm run build     # type-check (tsc -b) + production build
+npm run preview   # serve the production build locally
+npm run lint      # ESLint
 ```
 
-The built files will be in the `dist` directory, ready for deployment.
+### Stack
 
-## Tech Stack
-
-- **Framework**: [React 19](https://react.dev/) with TypeScript
-- **Build Tool**: [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **State Management**: [Zustand](https://zustand-demo.pmnd.rs/)
-- **Routing**: [React Router](https://reactrouter.com/)
-- **Internationalization**: [i18next](https://www.i18next.com/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-
-## Project Structure
-
-```
-src/
-├── components/
-│   ├── canvas/          # Canvas and node rendering
-│   ├── content/         # Learning section content
-│   ├── nodes/           # Producer, Exchange, Queue, Consumer components
-│   ├── panels/          # Toolbar, Properties, Message panels
-│   └── ui/              # Reusable UI components
-├── hooks/               # Custom React hooks
-├── i18n/                # Internationalization files
-│   └── locales/         # Translation JSON files (en, pt, es)
-├── pages/               # Route pages
-├── services/            # Analytics and utilities
-├── store/               # Zustand state management
-└── types/               # TypeScript type definitions
-```
-
-## Keyboard Shortcuts
-
-| Shortcut | Action |
-|----------|--------|
-| `P` | Add Producer |
-| `E` | Add Exchange |
-| `Q` | Add Queue |
-| `C` | Add Consumer |
-| `Delete` / `Backspace` | Delete selected |
-| `Ctrl/Cmd + D` | Duplicate selected |
-| `Ctrl/Cmd + A` | Select all |
-| `Ctrl/Cmd + Z` | Undo |
-| `Ctrl/Cmd + Shift + Z` | Redo |
-| `Escape` | Clear selection |
-| `Scroll` | Zoom in/out |
-| `Middle Mouse` | Pan canvas |
-
-## Contributing
-
-Contributions are welcome! Here's how you can help:
-
-1. **Fork** the repository
-2. **Create** a feature branch (`git checkout -b feature/amazing-feature`)
-3. **Commit** your changes (`git commit -m 'Add amazing feature'`)
-4. **Push** to the branch (`git push origin feature/amazing-feature`)
-5. **Open** a Pull Request
-
-### Development Guidelines
-
-- Follow the existing code style
-- Write meaningful commit messages
-- Add tests for new features when applicable
-- Update documentation as needed
-
-### Translation Contributions
-
-Want to add a new language?
-
-1. Copy `src/i18n/locales/en.json` to a new file (e.g., `fr.json`)
-2. Translate all strings
-3. Add the language to the selector in `src/components/ui/Header.tsx`
-4. Submit a PR!
+React 19 · TypeScript 5.9 · Vite 7 · Zustand 5 · Tailwind CSS 4 · react-router-dom 7 · i18next · lucide-react
 
 ## Roadmap
 
-- [ ] Dead Letter Exchange (DLX) visualization
-- [ ] Message TTL simulation
-- [ ] Cluster visualization
-- [ ] More exchange type examples
-- [ ] Shareable diagram URLs
-- [ ] Offline PWA support
+An honest list — none of these exist yet:
+
+- **Dead Letter Exchanges (DLX)** — rejected and unroutable messages currently just die; they deserve an afterlife.
+- **TTL and max-length enforcement** — the queue data model already carries `messageTtl` and `maxLength` fields, but the engine does not enforce them yet.
+- **Shareable URLs** — encode a topology into the link so a diagram can be shared without passing a JSON file around.
+- **Headers `x-match: any`** — the headers exchange currently implements `all` semantics only.
+
+Suggestions and PRs are welcome — open an [issue](https://github.com/rafa-coelho/rmq-simulator/issues).
+
+## Contributing translations
+
+Adding a language is a one-file affair: copy `src/i18n/locales/en.json`, translate it, register the locale in `src/i18n/index.ts`, and open a PR.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Author
-
-<p align="center">
-  <strong>Rafael Coelho</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/rafa-coelho">GitHub</a> •
-  <a href="https://racoelho.com.br">Website</a> •
-  <a href="https://linkedin.com/in/rafa-coelho">LinkedIn</a>
-</p>
-
-## Acknowledgments
-
-- The [RabbitMQ](https://www.rabbitmq.com/) team for their excellent documentation
-- The open-source community for the amazing tools that made this project possible
-
----
-
-<p align="center">
-  Made with ❤️ by <a href="https://racoelho.com.br">Rafael Coelho</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/rafa-coelho/rmq-simulator/stargazers">⭐ Star this repo if you find it useful!</a>
-</p>
+MIT. Learn freely, break things freely.

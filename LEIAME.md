@@ -1,216 +1,133 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rafa-coelho/rmq-simulator/main/public/og-image.png" alt="Simulador RabbitMQ" width="600">
-</p>
+[🇧🇷 Português](./LEIAME.md) | [🇺🇸 English](./README.md)
 
-<h1 align="center">Simulador RabbitMQ</h1>
+# RMQ Simulator
 
-<p align="center">
-  <strong>Um simulador visual interativo para aprender conceitos do RabbitMQ</strong>
-</p>
+**Um simulador visual do RabbitMQ que roda inteiro no seu navegador — arraste, solte, publique e veja suas mensagens encontrarem o caminho (ou falharem espetacularmente tentando).**
 
-<p align="center">
-  <a href="#funcionalidades">Funcionalidades</a> •
-  <a href="#demonstração">Demonstração</a> •
-  <a href="#começando">Começando</a> •
-  <a href="#tecnologias">Tecnologias</a> •
-  <a href="#contribuindo">Contribuindo</a> •
-  <a href="#licença">Licença</a>
-</p>
-
-<p align="center">
-  <a href="./README.md">🇺🇸 Read in English</a>
-</p>
-
----
+Demo ao vivo: **[rmq.racoelho.com.br](https://rmq.racoelho.com.br)**
 
 ## Sobre
 
-O Simulador RabbitMQ é uma ferramenta educacional gratuita e open-source que ajuda desenvolvedores a entender conceitos de filas de mensagens através de uma interface visual interativa. Construa fluxos de mensagens arrastando e soltando componentes, conecte-os com bindings e veja as mensagens fluindo pelo sistema em tempo real.
+O RMQ Simulator é um playground educacional para arquiteturas orientadas a mensagens. Você monta uma topologia no canvas — producers, exchanges, queues e consumers —, liga tudo com bindings e publica mensagens que atravessam o sistema como pontos animados, roteadas em tempo real pelas mesmas regras que um broker RabbitMQ de verdade aplicaria.
 
-Seja você iniciante em message brokers ou queira prototipar uma arquitetura RabbitMQ, este simulador oferece uma experiência de aprendizado prática sem a necessidade de configurar um servidor RabbitMQ real.
+Não tem backend, não tem Docker, não tem broker para instalar. Tudo roda no client, o que o torna inútil para produção (de propósito) e ótimo para duas coisas:
+
+- **Aprender** como o roteamento AMQP funciona de verdade — direct vs. fanout vs. topic vs. headers deixa de ser uma tabela abstrata na documentação no momento em que você *vê* uma mensagem ignorar uma fila porque a routing key não bateu.
+- **Rascunhar** uma topologia de mensageria antes de se comprometer com ela, e depois exportá-la como JSON para compartilhar com o time.
 
 ## Funcionalidades
 
-### Canvas Interativo
-- **Interface Drag & Drop**: Crie producers, exchanges, queues e consumers com controles intuitivos de arrastar e soltar
-- **Conexões Visuais**: Desenhe bindings entre componentes com routing keys e padrões
-- **Animação em Tempo Real**: Veja as mensagens fluindo pela sua arquitetura com animações suaves
-- **Pan & Zoom**: Navegue por arquiteturas grandes com controles do mouse/trackpad
+### Roteamento AMQP fiel
+- **Os quatro tipos de exchange**: `direct` (match exato da routing key), `fanout` (broadcast para todas as filas vinculadas), `topic` (padrões com `*` para exatamente uma palavra e `#` para zero ou mais) e `headers` (todos os headers do binding precisam bater com os da mensagem — semântica `x-match: all`).
+- **Mensagens unroutable**: publique com uma key que ninguém escuta e a mensagem é marcada como unroutable e contada como rejeitada — o mesmo descarte silencioso que já humilhou muito desenvolvedor em produção, só que aqui dá para ver.
+- **Modos de ack por consumer**: auto-ack (a mensagem sai da fila imediatamente na entrega — arriscado, e sinalizado como tal) ou ack manual, em que as mensagens ficam na fila como *in-flight* até serem confirmadas.
+- **Prefetch e backpressure**: com ack manual, um consumer no limite de prefetch simplesmente para de receber. Dá para assistir a fila crescer — backpressure visível a olho nu.
 
-### Simulação Completa do RabbitMQ
-- **Todos os Tipos de Exchange**: Direct, Fanout, Topic e Headers com comportamento de roteamento preciso
-- **Propriedades de Mensagem**: Configure routing keys, headers, persistência e TTL
-- **Configurações de Consumer**: Ajuste prefetch count e modos de acknowledgment
-- **Recursos de Queue**: Queues duráveis, auto-delete e contadores de mensagens
+### Um editor que respeita o seu tempo
+- **UX de canvas**: nós com drag-and-drop, pan, zoom com o scroll, seleção múltipla por marquee (retângulo de seleção), menus de contexto.
+- **Undo/redo** com até 50 passos de histórico (`Ctrl/Cmd+Z`, `Ctrl/Cmd+Shift+Z` ou `Ctrl/Cmd+Y`).
+- **Atalhos de teclado**: `1`–`4` adicionam producer/exchange/queue/consumer no centro da tela, `Ctrl/Cmd+A` seleciona tudo, `Ctrl/Cmd+D` duplica, `Delete` remove, `Esc` limpa a seleção. Um painel de atalhos lista tudo dentro do app.
+- **Exportar/Importar**: salve qualquer topologia como JSON versionado e carregue de volta depois.
+- **Estatísticas ao vivo**: contadores de mensagens enviadas, roteadas, consumidas, rejeitadas e enfileiradas no momento.
 
-### Recursos de Aprendizado
-- **Documentação Completa**: Guias detalhados cobrindo todos os conceitos do RabbitMQ
-- **Exemplos Incluídos**: Cenários pré-configurados demonstrando padrões comuns:
-  - Fila Simples
-  - Work Queues (consumers competidores)
-  - Publish/Subscribe (fanout)
-  - Routing (exchange direct)
-  - Topics (correspondência de padrões)
-- **Glossário**: Referência rápida para terminologia de mensageria
+### Aprendizado embutido
+- **5 exemplos prontos** espelhando os tutoriais oficiais do RabbitMQ: Fila Simples, Work Queues (consumers competindo), Publish/Subscribe, Routing e Topics.
+- **Página `/learn`** com explicações guiadas dos conceitos fundamentais.
+- **i18n**: inglês, português (pt-BR) e espanhol, com detecção automática do idioma do navegador.
 
-### Suporte Multi-idioma
-- English (Inglês)
-- Português (Português Brasileiro)
-- Español (Espanhol)
+## Arquitetura
 
-### Experiência do Desenvolvedor
-- **Atalhos de Teclado**: Acelere seu fluxo de trabalho com hotkeys
-- **Exportar/Importar**: Salve e compartilhe seus diagramas como JSON
-- **Design Responsivo**: Funciona em navegadores desktop (mobile mostra a documentação)
-- **Tema Escuro**: Confortável para os olhos em sessões de estudo prolongadas
+React 19 + TypeScript sobre Vite 7. Todo o estado da simulação vive em uma única store Zustand; um loop de `requestAnimationFrame` avança as mensagens em trânsito e dispara as decisões de roteamento no instante em que cada uma chega a um nó.
 
-## Demonstração
+```mermaid
+flowchart TD
+    subgraph Pages["Rotas (react-router-dom)"]
+        Home["/ — HomePage (simulador)"]
+        Learn["/learn — LearnPage (guias de conceitos)"]
+    end
 
-**Demo ao Vivo**: [https://rmq.racoelho.com.br](https://rmq.racoelho.com.br)
+    subgraph UI["Camada de UI"]
+        Toolbar["Toolbar / FloatingToolbar<br/>exemplos, exportar/importar JSON"]
+        Canvas["SimulatorCanvas<br/>pan, zoom, seleção por marquee"]
+        NodesUI["Componentes de nó<br/>Producer, Exchange, Queue, Consumer"]
+        Panels["Painéis<br/>Properties, Messages, Stats, Shortcuts"]
+    end
+
+    subgraph Engine["Motor de simulação"]
+        Store["Store Zustand — simulatorStore<br/>nós, conexões, mensagens,<br/>stats, histórico de undo/redo"]
+        Router["useMessageRouter<br/>loop de requestAnimationFrame"]
+    end
+
+    I18N["i18next<br/>en / pt / es"]
+
+    Home --> UI
+    UI -->|ações| Store
+    Store -->|estado| UI
+    Router -->|"avança mensagens em trânsito,<br/>roteia na chegada, dirige o consumo"| Store
+    UI -.-> I18N
+    Learn -.-> I18N
+```
+
+Módulos principais:
+
+| Caminho | Papel |
+|---|---|
+| `src/store/simulatorStore.ts` | Fonte única da verdade: nós, conexões, mensagens, stats, histórico de undo/redo, exportar/importar |
+| `src/hooks/useMessageRouter.ts` | O motor: loop de animação, lógica de roteamento das exchanges (incluindo o matcher de topic `*`/`#`), ciclo de consumo |
+| `src/components/canvas/` | Canvas, linhas de conexão, animação das mensagens em trânsito, menu de contexto |
+| `src/components/nodes/` | Componentes visuais dos nós com controles embutidos (como o botão de ACK manual nos consumers) |
+| `src/utils/examples.ts` | As 5 topologias de exemplo |
+| `src/i18n/` | Recursos de idioma (en/pt/es) |
+
+## Como funciona — a vida de uma mensagem
+
+1. **Publicação.** Você clica em enviar num producer, escolhendo conteúdo, routing key e headers opcionais. A store cria a mensagem e dispara uma *traveling message* pelo binding do producer. Producer sem binding gera uma mensagem instantaneamente unroutable.
+2. **Trânsito.** O loop de `requestAnimationFrame` avança o progresso de cada mensagem em trânsito a cada frame; o canvas a renderiza percorrendo a linha de conexão.
+3. **Roteamento.** Ao chegar numa exchange, a lógica de roteamento avalia cada binding conforme o tipo da exchange. Zero matches: a mensagem vira `unroutable`. N matches: N mensagens em trânsito se espalham, uma para cada fila que casou.
+4. **Enfileiramento.** Ao chegar numa fila, a mensagem é enfileirada e o contador da fila atualiza.
+5. **Consumo.** Um ciclo periódico oferece as mensagens enfileiradas aos consumers vinculados. Consumer ocupado — ou no limite de prefetch em modo de ack manual — é pulado, e as mensagens se acumulam.
+6. **Confirmação.** Com auto-ack, a mensagem já saiu da fila na entrega. Com ack manual, ela fica in-flight até ser confirmada — há um botão de ACK no nó do consumer, e o simulador também confirma automaticamente pouco depois do processamento para manter as demos fluindo. Cada etapa alimenta o painel de estatísticas.
 
 ## Começando
 
-### Pré-requisitos
+Requisitos: [Node.js](https://nodejs.org) 20.19+ ou 22.12+ (exigência do Vite 7) e npm.
 
-- Node.js 18+
-- npm ou yarn
-
-### Instalação
-
-1. Clone o repositório:
 ```bash
 git clone https://github.com/rafa-coelho/rmq-simulator.git
 cd rmq-simulator
-```
-
-2. Instale as dependências:
-```bash
 npm install
-```
-
-3. Inicie o servidor de desenvolvimento:
-```bash
 npm run dev
 ```
 
-4. Abra [http://localhost:5173](http://localhost:5173) no seu navegador.
+Abra `http://localhost:5173` e comece a arrastar.
 
-### Build para Produção
+Outros scripts:
 
 ```bash
-npm run build
+npm run build     # checagem de tipos (tsc -b) + build de produção
+npm run preview   # serve o build de produção localmente
+npm run lint      # ESLint
 ```
 
-Os arquivos compilados estarão no diretório `dist`, prontos para deploy.
+### Stack
 
-## Tecnologias
-
-- **Framework**: [React 19](https://react.dev/) com TypeScript
-- **Build Tool**: [Vite](https://vitejs.dev/)
-- **Estilização**: [Tailwind CSS 4](https://tailwindcss.com/)
-- **Gerenciamento de Estado**: [Zustand](https://zustand-demo.pmnd.rs/)
-- **Roteamento**: [React Router](https://reactrouter.com/)
-- **Internacionalização**: [i18next](https://www.i18next.com/)
-- **Ícones**: [Lucide React](https://lucide.dev/)
-
-## Estrutura do Projeto
-
-```
-src/
-├── components/
-│   ├── canvas/          # Canvas e renderização de nós
-│   ├── content/         # Conteúdo da seção de aprendizado
-│   ├── nodes/           # Componentes Producer, Exchange, Queue, Consumer
-│   ├── panels/          # Toolbar, Properties, Message panels
-│   └── ui/              # Componentes UI reutilizáveis
-├── hooks/               # Custom React hooks
-├── i18n/                # Arquivos de internacionalização
-│   └── locales/         # Arquivos JSON de tradução (en, pt, es)
-├── pages/               # Páginas de rotas
-├── services/            # Analytics e utilitários
-├── store/               # Gerenciamento de estado Zustand
-└── types/               # Definições de tipos TypeScript
-```
-
-## Atalhos de Teclado
-
-| Atalho | Ação |
-|--------|------|
-| `P` | Adicionar Producer |
-| `E` | Adicionar Exchange |
-| `Q` | Adicionar Queue |
-| `C` | Adicionar Consumer |
-| `Delete` / `Backspace` | Excluir selecionado |
-| `Ctrl/Cmd + D` | Duplicar selecionado |
-| `Ctrl/Cmd + A` | Selecionar tudo |
-| `Ctrl/Cmd + Z` | Desfazer |
-| `Ctrl/Cmd + Shift + Z` | Refazer |
-| `Escape` | Limpar seleção |
-| `Scroll` | Zoom in/out |
-| `Botão do Meio` | Mover canvas |
-
-## Contribuindo
-
-Contribuições são bem-vindas! Veja como você pode ajudar:
-
-1. **Fork** o repositório
-2. **Crie** uma branch de feature (`git checkout -b feature/funcionalidade-incrivel`)
-3. **Commit** suas alterações (`git commit -m 'Adiciona funcionalidade incrível'`)
-4. **Push** para a branch (`git push origin feature/funcionalidade-incrivel`)
-5. **Abra** um Pull Request
-
-### Diretrizes de Desenvolvimento
-
-- Siga o estilo de código existente
-- Escreva mensagens de commit significativas
-- Adicione testes para novas funcionalidades quando aplicável
-- Atualize a documentação conforme necessário
-
-### Contribuições de Tradução
-
-Quer adicionar um novo idioma?
-
-1. Copie `src/i18n/locales/en.json` para um novo arquivo (ex: `fr.json`)
-2. Traduza todas as strings
-3. Adicione o idioma ao seletor em `src/components/ui/Header.tsx`
-4. Envie um PR!
+React 19 · TypeScript 5.9 · Vite 7 · Zustand 5 · Tailwind CSS 4 · react-router-dom 7 · i18next · lucide-react
 
 ## Roadmap
 
-- [ ] Visualização de Dead Letter Exchange (DLX)
-- [ ] Simulação de Message TTL
-- [ ] Visualização de Cluster
-- [ ] Mais exemplos de tipos de exchange
-- [ ] URLs de diagrama compartilháveis
-- [ ] Suporte PWA offline
+Lista honesta — nada disso existe ainda:
+
+- **Dead Letter Exchanges (DLX)** — hoje, mensagens rejeitadas e unroutable simplesmente morrem; elas merecem uma vida após a morte.
+- **Aplicação de TTL e max-length** — o modelo de dados das filas já carrega os campos `messageTtl` e `maxLength`, mas o motor ainda não os aplica.
+- **URLs compartilháveis** — codificar a topologia no link para compartilhar um diagrama sem ficar passando arquivo JSON adiante.
+- **Headers com `x-match: any`** — a exchange de headers hoje implementa apenas a semântica `all`.
+
+Sugestões e PRs são bem-vindos — abra uma [issue](https://github.com/rafa-coelho/rmq-simulator/issues).
+
+## Contribuindo com traduções
+
+Adicionar um idioma é coisa de um arquivo só: copie `src/i18n/locales/en.json`, traduza, registre o locale em `src/i18n/index.ts` e abra um PR.
 
 ## Licença
 
-Este projeto está licenciado sob a Licença MIT - veja o arquivo [LICENSE](LICENSE) para detalhes.
-
-## Autor
-
-<p align="center">
-  <strong>Rafael Coelho</strong>
-</p>
-
-<p align="center">
-  <a href="https://github.com/rafa-coelho">GitHub</a> •
-  <a href="https://racoelho.com.br">Website</a> •
-  <a href="https://linkedin.com/in/rafa-coelho">LinkedIn</a>
-</p>
-
-## Agradecimentos
-
-- A equipe do [RabbitMQ](https://www.rabbitmq.com/) pela excelente documentação
-- A comunidade open-source pelas incríveis ferramentas que tornaram este projeto possível
-
----
-
-<p align="center">
-  Feito com ❤️ por <a href="https://racoelho.com.br">Rafael Coelho</a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/rafa-coelho/rmq-simulator/stargazers">⭐ Dê uma estrela se você achou útil!</a>
-</p>
+MIT. Aprenda à vontade, quebre à vontade.
