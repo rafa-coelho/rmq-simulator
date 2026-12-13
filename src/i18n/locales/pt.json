@@ -1414,5 +1414,21 @@
     "suggestion": "Por favor, visite esta página em um computador para usar o simulador.",
     "learnButton": "Ler a Documentação",
     "learnHint": "Você ainda pode aprender sobre os conceitos do RabbitMQ no seu dispositivo móvel!"
+  },
+  "newsletter": {
+    "button": "Newsletter",
+    "title": "Curte esse tipo de assunto?",
+    "description": "Eu mando por e-mail uns papos sobre arquitetura e os BOs que aparecem nos sistemas que eu construo. Se quiser receber, deixa teu e-mail aí.",
+    "emailLabel": "Teu e-mail",
+    "placeholder": "voce@email.com",
+    "submit": "Quero receber",
+    "sending": "Enviando...",
+    "success": "Boa! Agora confere teu e-mail para confirmar.",
+    "error": "Ih, não rolou. Confere o e-mail e tenta de novo daqui a pouco.",
+    "close": "Fechar",
+    "links": {
+      "tools": "Minhas ferramentas",
+      "post": "Dá pra fazer fila sem RabbitMQ?"
+    }
   }
 }

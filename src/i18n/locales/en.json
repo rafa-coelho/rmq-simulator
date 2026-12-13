@@ -1414,5 +1414,21 @@
     "suggestion": "Please visit this page on a computer to use the simulator.",
     "learnButton": "Read the Documentation",
     "learnHint": "You can still learn about RabbitMQ concepts on your mobile device!"
+  },
+  "newsletter": {
+    "button": "Newsletter",
+    "title": "Into this kind of stuff?",
+    "description": "I send emails about software architecture and the messy problems behind the systems I build. They are written in Portuguese. Drop your email if you want them.",
+    "emailLabel": "Your email",
+    "placeholder": "you@email.com",
+    "submit": "Count me in",
+    "sending": "Sending...",
+    "success": "Nice! Now check your inbox to confirm.",
+    "error": "Hmm, that didn't work. Check the address and try again in a bit.",
+    "close": "Close",
+    "links": {
+      "tools": "My tools (in Portuguese)",
+      "post": "Can you build a queue without RabbitMQ? (in Portuguese)"
+    }
   }
 }

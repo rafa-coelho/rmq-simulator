@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAnalytics } from '../../services/analytics';
 import { useIsMobile } from '../../hooks/useIsMobile';
+import { NewsletterCard } from '../newsletter/NewsletterCard';
 
 interface Section {
   id: string;
@@ -618,6 +619,7 @@ export function LearnSection() {
             <div className="bg-rmq-dark rounded-xl border border-rmq-light p-4 md:p-8">
               {renderContent()}
             </div>
+            <NewsletterCard source="learn" className="mt-6" />
           </main>
         </div>
       </div>

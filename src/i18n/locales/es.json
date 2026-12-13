@@ -1287,5 +1287,21 @@
     "suggestion": "Por favor, visite esta página en una computadora para usar el simulador.",
     "learnButton": "Leer la Documentación",
     "learnHint": "¡Aún puedes aprender sobre los conceptos de RabbitMQ en tu dispositivo móvil!"
+  },
+  "newsletter": {
+    "button": "Newsletter",
+    "title": "¿Te gusta este tipo de tema?",
+    "description": "Mando correos sobre arquitectura de software y los líos que aparecen en los sistemas que construyo. Están escritos en portugués. Si los quieres, deja tu correo.",
+    "emailLabel": "Tu correo",
+    "placeholder": "tu@correo.com",
+    "submit": "Quiero recibirlos",
+    "sending": "Enviando...",
+    "success": "¡Genial! Ahora revisa tu correo para confirmar.",
+    "error": "Uy, no funcionó. Revisa el correo y prueba de nuevo en un rato.",
+    "close": "Cerrar",
+    "links": {
+      "tools": "Mis herramientas (en portugués)",
+      "post": "¿Se puede hacer una cola sin RabbitMQ? (en portugués)"
+    }
   }
 }

@@ -1,8 +1,9 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Rabbit, Github, Globe } from 'lucide-react';
+import { Rabbit, Github, Globe, Mail } from 'lucide-react';
 import { useIsMobile } from '../../hooks/useIsMobile';
+import { NewsletterDialog } from '../newsletter/NewsletterDialog';
 
 const languages = [
   { code: 'en', label: 'English' },
@@ -15,6 +16,8 @@ export function Header() {
   const location = useLocation();
   const isMobile = useIsMobile();
   const [showLanguages, setShowLanguages] = React.useState(false);
+
+  const [showNewsletter, setShowNewsletter] = React.useState(false);
 
   const changeLanguage = (code: string) => {
     i18n.changeLanguage(code);
@@ -77,6 +80,19 @@ export function Header() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
+            {/* Newsletter */}
+            <button
+              type="button"
+              onClick={() => setShowNewsletter(true)}
+              className="flex items-center gap-2 p-2 text-gray-400 hover:text-white hover:bg-rmq-light/30 rounded-lg transition-colors"
+              title={t('newsletter.button')}
+              aria-label={t('newsletter.button')}
+              aria-haspopup="dialog"
+            >
+              <Mail size={20} />
+              <span className="text-sm hidden lg:inline">{t('newsletter.button')}</span>
+            </button>
+
             {/* Language selector */}
             <div className="relative">
               <button
@@ -132,6 +148,7 @@ export function Header() {
           </div>
         </div>
       </div>
+      {showNewsletter && <NewsletterDialog onClose={() => setShowNewsletter(false)} />}
     </header>
   );
 }
