@@ -90,10 +90,10 @@ export function HomePage() {
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
-    canonicalUrl: 'https://rmq-simulator.com/',
+    canonicalUrl: 'https://rmq.racoelho.com.br/',
     ogTitle: seo.title,
     ogDescription: seo.description,
-    ogUrl: 'https://rmq-simulator.com/',
+    ogUrl: 'https://rmq.racoelho.com.br/',
     lang: i18n.language,
   });
 

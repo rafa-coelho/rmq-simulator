@@ -46,7 +46,7 @@ export function Footer() {
             </a>
             <span className="text-gray-500">|</span>
             <a
-              href="https://github.com/rafa-coelho/rqm-simulator"
+              href="https://github.com/rafa-coelho/rmq-simulator"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-500 hover:text-rmq-orange transition-colors text-xs"

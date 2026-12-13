@@ -257,6 +257,10 @@
     },
     "sections": {
       "introduction": {
+        "gettingStarted": {
+          "title": "Por dónde empezar",
+          "content": "Sigue el índice en orden, empezando por los conceptos básicos, y después pásate al simulador para armar un flujo y ver cómo se mueve el mensaje. El simulador necesita una pantalla grande, así que si estás en el celular, deja esa parte para la computadora."
+        },
         "title": "Introducción a RabbitMQ",
         "subtitle": "Descubra qué es RabbitMQ y por qué revolucionó la comunicación entre sistemas",
         "content": "RabbitMQ es uno de los message brokers open-source más utilizados del mundo, con millones de instalaciones globalmente. Desarrollado originalmente por Rabbit Technologies Ltd., actualmente es mantenido por Broadcom (anteriormente VMware). Implementa el Advanced Message Queuing Protocol (AMQP) y proporciona una plataforma robusta, escalable y confiable para construir sistemas distribuidos y arquitecturas basadas en microservicios. Desde startups hasta gigantes como Instagram, Reddit y Bloomberg, organizaciones de todos los tamaños confían en RabbitMQ para procesar miles de millones de mensajes diarios.",
@@ -268,28 +272,13 @@
         "whyUse": {
           "title": "¿Por qué usar RabbitMQ?",
           "intro": "En sistemas modernos, la comunicación directa entre servicios crea acoplamiento fuerte, dificulta la escalabilidad y puede causar pérdida de datos cuando un servicio falla. RabbitMQ resuelve estos problemas y ofrece beneficios significativos:",
-          "items": {
-            "decoupling": {
-              "title": "Desacoplamiento Total",
-              "description": "Los servicios no necesitan conocerse mutuamente. El producer envía mensajes sin saber quién los consumirá, y el consumer procesa sin saber de dónde vinieron. Esto permite que equipos diferentes desarrollen, desplieguen y escalen servicios de forma independiente."
-            },
-            "reliability": {
-              "title": "Confiabilidad Garantizada",
-              "description": "Con persistencia de mensajes, acknowledgments y colas durables, RabbitMQ garantiza que ningún mensaje se pierda, incluso en caso de fallas de red, reinicio de servidores o caída de aplicaciones."
-            },
-            "scalability": {
-              "title": "Escalabilidad Horizontal",
-              "description": "¿Necesita procesar más mensajes? Agregue más consumers. RabbitMQ distribuye automáticamente la carga entre ellos. No hay límite práctico: clusters de RabbitMQ pueden manejar millones de mensajes por segundo."
-            },
-            "flexibility": {
-              "title": "Flexibilidad de Enrutamiento",
-              "description": "Con diferentes tipos de exchanges (Direct, Fanout, Topic, Headers), puede implementar prácticamente cualquier patrón de enrutamiento, desde entrega simple hasta sistemas de eventos complejos con múltiples suscriptores."
-            },
-            "protocols": {
-              "title": "Múltiples Protocolos",
-              "description": "Además de AMQP, RabbitMQ soporta MQTT (IoT), STOMP (streaming), HTTP y WebSockets, permitiendo integración con prácticamente cualquier tecnología."
-            }
-          }
+          "items": [
+            "Desacoplamiento Total: Los servicios no necesitan conocerse mutuamente. El producer envía mensajes sin saber quién los consumirá, y el consumer procesa sin saber de dónde vinieron. Esto permite que equipos diferentes desarrollen, desplieguen y escalen servicios de forma independiente.",
+            "Confiabilidad Garantizada: Con persistencia de mensajes, acknowledgments y colas durables, RabbitMQ garantiza que ningún mensaje se pierda, incluso en caso de fallas de red, reinicio de servidores o caída de aplicaciones.",
+            "Escalabilidad Horizontal: ¿Necesita procesar más mensajes? Agregue más consumers. RabbitMQ distribuye automáticamente la carga entre ellos. No hay límite práctico: clusters de RabbitMQ pueden manejar millones de mensajes por segundo.",
+            "Flexibilidad de Enrutamiento: Con diferentes tipos de exchanges (Direct, Fanout, Topic, Headers), puede implementar prácticamente cualquier patrón de enrutamiento, desde entrega simple hasta sistemas de eventos complejos con múltiples suscriptores.",
+            "Múltiples Protocolos: Además de AMQP, RabbitMQ soporta MQTT (IoT), STOMP (streaming), HTTP y WebSockets, permitiendo integración con prácticamente cualquier tecnología."
+          ]
         },
         "useCases": {
           "title": "Casos de Uso en el Mundo Real",

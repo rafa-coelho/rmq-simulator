@@ -1,11 +1,11 @@
 # robots.txt for RabbitMQ Simulator
-# https://rmq-simulator.com
+# https://rmq.racoelho.com.br
 
 User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://rmq-simulator.com/sitemap.xml
+Sitemap: https://rmq.racoelho.com.br/sitemap.xml
 
 # Crawl-delay for polite crawling
 Crawl-delay: 1

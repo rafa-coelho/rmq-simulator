@@ -257,6 +257,10 @@
     },
     "sections": {
       "introduction": {
+        "gettingStarted": {
+          "title": "Por onde começar",
+          "content": "Segue o índice na ordem, começando pelos conceitos básicos, e depois vai pro simulador montar um fluxo e ver a mensagem andando. O simulador pede uma tela grande, então se cê tá no celular, deixa essa parte pro computador."
+        },
         "title": "Introdução ao RabbitMQ",
         "subtitle": "O que é RabbitMQ e por que ele revolucionou a comunicação entre sistemas?",
         "content": "RabbitMQ é um dos message brokers open-source mais utilizados no mundo, com milhões de instalações em produção. Criado em 2007 pela Rabbit Technologies (posteriormente adquirida pela VMware/Pivotal), ele implementa o Advanced Message Queuing Protocol (AMQP) e fornece uma plataforma extremamente robusta e confiável para construir sistemas distribuídos e arquiteturas de microsserviços. Empresas como Reddit, 9GAG, Bloomberg, e muitas outras confiam no RabbitMQ para processar bilhões de mensagens diariamente.",
