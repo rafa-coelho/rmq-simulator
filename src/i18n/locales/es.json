@@ -1285,7 +1285,7 @@
     "placeholder": "tu@correo.com",
     "submit": "Quiero recibirlos",
     "sending": "Enviando...",
-    "success": "¡Genial! Ahora revisa tu correo para confirmar.",
+    "success": "¡Listo, ya estás en la lista!",
     "error": "Uy, no funcionó. Revisa el correo y prueba de nuevo en un rato.",
     "close": "Cerrar",
     "links": {

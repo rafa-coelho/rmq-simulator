@@ -1427,7 +1427,7 @@
     "placeholder": "you@email.com",
     "submit": "Count me in",
     "sending": "Sending...",
-    "success": "Nice! Now check your inbox to confirm.",
+    "success": "Done, you are on the list!",
     "error": "Hmm, that didn't work. Check the address and try again in a bit.",
     "close": "Close",
     "links": {
