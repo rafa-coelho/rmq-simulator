@@ -257,6 +257,10 @@
     },
     "sections": {
       "introduction": {
+        "gettingStarted": {
+          "title": "Where to start",
+          "content": "Go through the table of contents in order, starting with the core concepts, then jump into the simulator, build a flow and watch the message move. The simulator needs a big screen, so if you are on your phone, save that part for your computer."
+        },
         "title": "Introduction to RabbitMQ",
         "subtitle": "What is RabbitMQ and why has it revolutionized inter-system communication?",
         "content": "RabbitMQ is one of the most widely deployed open-source message brokers in the world, with millions of production installations. Created in 2007 by Rabbit Technologies (later acquired by VMware/Pivotal), it implements the Advanced Message Queuing Protocol (AMQP) and provides an extremely robust, scalable, and reliable platform for building distributed systems and microservices architectures. Companies like Reddit, 9GAG, Bloomberg, and many others rely on RabbitMQ to process billions of messages daily.",
@@ -1414,5 +1418,21 @@
     "suggestion": "Please visit this page on a computer to use the simulator.",
     "learnButton": "Read the Documentation",
     "learnHint": "You can still learn about RabbitMQ concepts on your mobile device!"
+  },
+  "newsletter": {
+    "button": "Newsletter",
+    "title": "Into this kind of stuff?",
+    "description": "I send emails about software architecture and the messy problems behind the systems I build. They are written in Portuguese. Drop your email if you want them.",
+    "emailLabel": "Your email",
+    "placeholder": "you@email.com",
+    "submit": "Count me in",
+    "sending": "Sending...",
+    "success": "Done, you are on the list!",
+    "error": "Hmm, that didn't work. Check the address and try again in a bit.",
+    "close": "Close",
+    "links": {
+      "tools": "My tools (in Portuguese)",
+      "post": "Can you build a queue without RabbitMQ? (in Portuguese)"
+    }
   }
 }

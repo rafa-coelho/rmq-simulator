@@ -34,10 +34,10 @@ export function LearnPage() {
     title: seo.title,
     description: seo.description,
     keywords: seo.keywords,
-    canonicalUrl: 'https://rmq-simulator.com/learn',
+    canonicalUrl: 'https://rmq.racoelho.com.br/learn',
     ogTitle: seo.title,
     ogDescription: seo.description,
-    ogUrl: 'https://rmq-simulator.com/learn',
+    ogUrl: 'https://rmq.racoelho.com.br/learn',
     ogType: 'article',
     lang: i18n.language,
   });
@@ -52,7 +52,7 @@ export function LearnPage() {
       "provider": {
         "@type": "Organization",
         "name": "RabbitMQ Simulator",
-        "url": "https://rmq-simulator.com"
+        "url": "https://rmq.racoelho.com.br"
       },
       "courseMode": "online",
       "isAccessibleForFree": true,
