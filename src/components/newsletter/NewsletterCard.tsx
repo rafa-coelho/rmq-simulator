@@ -6,7 +6,6 @@ import { useAnalytics } from '../../services/analytics';
 const SUBSCRIBE_URL = 'https://racoelho.com.br/api/email';
 
 const links = [
-  { key: 'tools', href: 'https://racoelho.com.br/ferramentas?ref=rmq' },
   { key: 'post', href: 'https://racoelho.com.br/posts/da-pra-fazer-fila-sem-rabbitmq-protokol?ref=rmq' },
 ];
 
