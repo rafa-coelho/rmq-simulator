@@ -1431,7 +1431,6 @@
     "error": "Ih, não rolou. Confere o e-mail e tenta de novo daqui a pouco.",
     "close": "Fechar",
     "links": {
-      "tools": "Minhas ferramentas",
       "post": "Dá pra fazer fila sem RabbitMQ?"
     }
   }
